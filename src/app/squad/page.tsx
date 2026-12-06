@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { SquadGrid } from "@/components/SquadGrid";
-import { content } from "@/content";
+import { getContent } from "@/content";
+import type { Player } from "@/content/types";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,18 +12,19 @@ export const metadata: Metadata = {
   ...canonical("/squad"),
 };
 
-async function FilteredSquad({ searchParams }: { searchParams: PageProps<"/squad">["searchParams"] }) {
+async function FilteredSquad({ searchParams, players }: { searchParams: PageProps<"/squad">["searchParams"]; players: Player[] }) {
   const role = (await searchParams).role;
-  return <SquadGrid players={content.players} roleSlug={typeof role === "string" ? role : "all"} />;
+  return <SquadGrid players={players} roleSlug={typeof role === "string" ? role : "all"} />;
 }
 
-export default function SquadPage({ searchParams }: PageProps<"/squad">) {
+export default async function SquadPage({ searchParams }: PageProps<"/squad">) {
+  const { players } = await getContent();
   return (
     <>
       <PageHero eyebrow="Players" title="Squad" />
       <div className="wrap sec" style={{ paddingTop: 36 }}>
-        <Suspense fallback={<SquadGrid players={content.players} roleSlug="all" />}>
-          <FilteredSquad searchParams={searchParams} />
+        <Suspense fallback={<SquadGrid players={players} roleSlug="all" />}>
+          <FilteredSquad searchParams={searchParams} players={players} />
         </Suspense>
       </div>
     </>

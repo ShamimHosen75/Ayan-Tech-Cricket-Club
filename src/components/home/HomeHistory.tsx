@@ -1,7 +1,8 @@
-import { content, isSampleContent } from "@/content";
+import { getContent, isSampleContent } from "@/content";
 
 /** Club history timeline and confirmed tournament finishes. Hidden until the club supplies them. */
-export function HomeHistory() {
+export async function HomeHistory() {
+  const content = await getContent();
   const history = content.history ?? [];
   const tournaments = content.tournaments ?? [];
   if (!history.length && !tournaments.length) return null;

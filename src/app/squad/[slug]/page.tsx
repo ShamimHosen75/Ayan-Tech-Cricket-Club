@@ -4,22 +4,22 @@ import { notFound } from "next/navigation";
 import { BackIcon } from "@/components/Icons";
 import { PlayerPhoto } from "@/components/PlayerCard";
 import { Seam } from "@/components/Seam";
-import { content, getPlayer } from "@/content";
+import { getContent, getPlayer } from "@/content";
 import { canonical, staticSlugs } from "@/lib/site";
 
-export function generateStaticParams() {
-  return staticSlugs(content.players);
+export async function generateStaticParams() {
+  return staticSlugs((await getContent()).players);
 }
 
 export async function generateMetadata({ params }: PageProps<"/squad/[slug]">): Promise<Metadata> {
-  const p = getPlayer((await params).slug);
+  const p = await getPlayer((await params).slug);
   if (!p) return {};
   const description = `${p.name}, ${p.role.toLowerCase()} for Ayan Tech Cricket Club.`;
   return { title: p.name, description, openGraph: { title: p.name, description }, ...canonical(`/squad/${p.slug}`) };
 }
 
 export default async function PlayerPage({ params }: PageProps<"/squad/[slug]">) {
-  const player = getPlayer((await params).slug);
+  const player = await getPlayer((await params).slug);
   if (!player) notFound();
   const [first, ...rest] = player.name.split(" ");
   const styles = [

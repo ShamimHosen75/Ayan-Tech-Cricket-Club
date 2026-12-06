@@ -2,7 +2,7 @@
 
 The official website for Ayan Tech Cricket Club. Supporters can find the next fixture, the latest result, the squad and club news. Prospective players can read how to join and send an inquiry.
 
-Built with Next.js 16 (App Router, TypeScript, Cache Components), plain CSS with design tokens, and typed content files. It has no database, CMS or third-party runtime dependencies.
+Built with Next.js 16 (App Router, TypeScript, Cache Components), plain CSS with design tokens, and typed content files. An optional admin dashboard at `/admin`, backed by Supabase (database, logins and photo storage), lets club staff manage photos, fixtures, results, tournaments and players without touching code.
 
 ## Quick start
 
@@ -20,7 +20,37 @@ npm start
 
 Requires Node.js 20.9 or later.
 
+## Admin dashboard
+
+Club staff sign in at **`/admin`** to manage:
+
+| Section | What it does |
+| --- | --- |
+| Photos | Upload match photos and story photos (several at once). Photos are resized in the browser before upload. The newest 24 appear in the home page gallery. |
+| Fixtures & results | Add fixtures. After the match, set the status to Completed and enter the official result wording and each innings (runs, wickets, overs like `18.4`). Postponed, cancelled and abandoned matches take a reason. |
+| Tournaments | Upcoming and in-progress tournaments show on the home page with their latest update. Finished ones with an official finish go into the tournament record. |
+| Players | Add, edit and delete player profiles with photo, role, shirt number, styles, biography and verified stats. |
+| Accounts | Admins add, re-role and remove dashboard accounts. |
+
+**Roles.** *Admin* manages all content and the dashboard accounts. *Manager* and *Team Owner* manage all content. The database enforces this with row level security, so the rules hold even outside the dashboard.
+
+Every save refreshes the public pages straight away (the `club-content` cache tag).
+
+### How it is wired
+
+- `supabase/migrations/` holds the schema (tables, row level security, the public `media` storage bucket). It is already applied to the club's Supabase project.
+- `src/content/index.ts` `getContent()` reads fixtures, results, players, tournaments and gallery photos from Supabase when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set, and from the content files otherwise. Articles, the club story, history and the owner card still come from the content files.
+- `src/app/admin/` holds the dashboard pages and `actions.ts` (server actions). `src/proxy.ts` keeps the login fresh on `/admin` only, so public pages stay fully cached.
+
+### First-time setup
+
+1. Set the three Supabase variables below on Vercel (Production and Preview) and redeploy.
+2. Open **`/admin/setup`** and create the first Admin account. This page closes for good once any account exists, so do it straight after deploying.
+3. From **Accounts**, add Managers and Team Owners with a temporary password. They change it under **My account**.
+
 ## Editing club content
+
+When the dashboard is connected, use it for fixtures, results, players, tournaments and photos. The files below still hold everything else.
 
 All content lives in `src/content/`, kept apart from the page code:
 
@@ -76,6 +106,9 @@ Copy `.env.example` to `.env.local` for local work, or set these with your host.
 | `NEXT_PUBLIC_SITE_URL` | Optional | Overrides `club.siteUrl` (currently `https://ayantech-cricket.vercel.app`) for canonical URLs, the sitemap and social previews. Set it if you move to a custom domain. |
 | `INQUIRY_WEBHOOK_URL` | To receive form messages | The form POSTs JSON here (`name`, `method`, `contact`, `message`, `submissionId`, `submittedAt`). Without it the form stays in **preview mode**: it validates, but tells the visitor clearly that nothing was sent. |
 | `INQUIRY_WEBHOOK_SECRET` | Optional | Sent as `Authorization: Bearer …` to the webhook. |
+| `NEXT_PUBLIC_SUPABASE_URL` | For the dashboard | Supabase project URL. With the key below, the site reads dashboard content from the database. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | For the dashboard | Supabase publishable key (safe in the browser; row level security protects the data). |
+| `SUPABASE_SECRET_KEY` | For the dashboard | Supabase secret key, **server only**. Needed to create the first Admin and to add or remove accounts. Find it in Supabase under Project Settings → API Keys. |
 | `CLOCK_OVERRIDE` | Testing only | Pins "now" to an ISO date-time. Never set it in production. |
 
 `CONTENT_SOURCE`, `NEXT_PUBLIC_SITE_URL` and `INQUIRY_WEBHOOK_URL` are read at build time, so rebuild after you change them. The form's delivery also reads `INQUIRY_WEBHOOK_URL` at request time.
@@ -130,4 +163,4 @@ Launch checklist:
 
 ## Out of scope for this build
 
-E-commerce, member accounts, an admin dashboard, paid memberships and live-score integrations. Each needs separate approval.
+E-commerce, public member accounts, paid memberships and live-score integrations. Each needs separate approval.

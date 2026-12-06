@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Crest } from "@/components/Crest";
-import { content, getArticle, isSampleContent } from "@/content";
-import type { GalleryItem } from "@/content/types";
+import { getContent, isSampleContent } from "@/content";
+import type { Article, GalleryItem } from "@/content/types";
 import { formatArticleDate } from "@/lib/time";
 
-function Tile({ item, index }: { item: GalleryItem; index: number }) {
-  const article = item.articleSlug ? getArticle(item.articleSlug) : undefined;
+function Tile({ item, index, article }: { item: GalleryItem; index: number; article?: Article }) {
   const body = (
     <>
       <div className={`g-media tone-${index % 4}`}>
@@ -15,7 +14,7 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
         ) : (
           <Crest size={120} decorative className="g-mark" />
         )}
-        {article && <span className="g-kind">Story</span>}
+        {(article || item.kind === "story") && <span className="g-kind">Story</span>}
       </div>
       <div className="g-text">
         {item.date && <time dateTime={item.date}>{formatArticleDate(item.date)}</time>}
@@ -32,7 +31,8 @@ function Tile({ item, index }: { item: GalleryItem; index: number }) {
 }
 
 /** Gallery and stories. Tiles without a photo show a branded placeholder, never a stock image. */
-export function HomeGallery() {
+export async function HomeGallery() {
+  const content = await getContent();
   const items = content.gallery ?? [];
   if (!items.length) return null;
   return (
@@ -49,7 +49,7 @@ export function HomeGallery() {
           </span>
         </div>
         <ul className="gallery" role="list">
-          {items.map((item, i) => <Tile key={item.id} item={item} index={i} />)}
+          {items.map((item, i) => <Tile key={item.id} item={item} index={i} article={item.articleSlug ? content.articles.find((a) => a.slug === item.articleSlug) : undefined} />)}
         </ul>
       </div>
     </section>

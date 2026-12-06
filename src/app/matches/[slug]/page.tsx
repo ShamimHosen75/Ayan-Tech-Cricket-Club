@@ -6,7 +6,7 @@ import { Scorecard } from "@/components/Scorecard";
 import { Seam } from "@/components/Seam";
 import { StatusLabel } from "@/components/StatusLabel";
 import { ClubBadge, OpponentBadge } from "@/components/TeamBadge";
-import { content, getArticle, getMatch } from "@/content";
+import { getArticle, getContent, getMatch } from "@/content";
 import { club } from "@/content/club";
 import { hasScorecard, sideScore } from "@/lib/cricket";
 import { getNow } from "@/lib/clock";
@@ -14,13 +14,13 @@ import { isAwaitingResult } from "@/lib/matches";
 import { canonical, staticSlugs } from "@/lib/site";
 import { formatMatchDate, formatMatchTime, utcOffsetLabel } from "@/lib/time";
 
-export function generateStaticParams() {
-  return staticSlugs(content.matches);
+export async function generateStaticParams() {
+  return staticSlugs((await getContent()).matches);
 }
 
 export async function generateMetadata({ params }: PageProps<"/matches/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const m = getMatch(slug);
+  const m = await getMatch(slug);
   if (!m) return {};
   const title = `${club.shortName} v ${m.opponent.name}, ${formatMatchDate(m.startsAt)}`;
   const description = m.result ?? `${[m.format, m.competition].filter(Boolean).join(" ")} at ${m.venue ?? "venue to be confirmed"}, ${formatMatchTime(m.startsAt)} ${club.timeZoneLabel}.`;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/matches/[slug]">)
 
 export default async function MatchPage({ params }: PageProps<"/matches/[slug]">) {
   const { slug } = await params;
-  const match = getMatch(slug);
+  const match = await getMatch(slug);
   if (!match) notFound();
   const now = await getNow();
   const awaiting = isAwaitingResult(match, now);
@@ -37,7 +37,7 @@ export default async function MatchPage({ params }: PageProps<"/matches/[slug]">
   const isPast = !isFixture && match.status !== "postponed";
   const cs = sideScore(match, "club");
   const os = sideScore(match, "opponent");
-  const report = match.reportSlug ? getArticle(match.reportSlug) : undefined;
+  const report = match.reportSlug ? await getArticle(match.reportSlug) : undefined;
   const formatLine = [match.format, match.competition].filter(Boolean).join(" · ");
   const title = `${club.shortName} v ${match.opponent.name}`;
 
