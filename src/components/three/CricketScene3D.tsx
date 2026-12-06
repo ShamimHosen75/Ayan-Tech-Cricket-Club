@@ -3,6 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import type { SceneHandle } from "./batterScene";
 import { BatterIllustration } from "./BatterIllustration";
+import { WicketIllustration } from "./WicketIllustration";
+
+type Kind = "bowled" | "batter";
+
+const SCENES: Record<Kind, {
+  load: () => Promise<(canvas: HTMLCanvasElement, host: HTMLElement) => SceneHandle>;
+  Fallback: (p: { className?: string }) => React.ReactElement;
+  live: string;
+  still: string;
+}> = {
+  bowled: {
+    load: () => import("./bowledScene").then((m) => m.createBowledScene),
+    Fallback: WicketIllustration,
+    live: "Real-time 3D: the ball pitches and takes middle stump.",
+    still: "Bowled: the ball takes middle stump and the bails fly.",
+  },
+  batter: {
+    load: () => import("./batterScene").then((m) => m.createBatterScene),
+    Fallback: BatterIllustration,
+    live: "Real-time 3D: the ball drops in and is driven down the ground.",
+    still: "The drive: the batter meets the ball with a full swing.",
+  },
+};
 
 type Mode = "static" | "loading" | "live";
 
@@ -21,7 +44,9 @@ function supportsWebGL() {
  * is missing, and waits for an explicit Play when the visitor prefers
  * reduced motion. The animation pauses off-screen and in hidden tabs.
  */
-export function CricketScene3D() {
+export function CricketScene3D({ kind = "bowled", compact = false }: { kind?: Kind; compact?: boolean }) {
+  const cfg = SCENES[kind];
+  const captionId = `stage3d-caption-${kind}`;
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<SceneHandle | null>(null);
@@ -59,10 +84,11 @@ export function CricketScene3D() {
         if (entry.isIntersecting && !started) {
           started = true;
           setMode("loading");
-          import("./batterScene")
-            .then(({ createBatterScene }) => {
+          cfg
+            .load()
+            .then((create) => {
               if (disposed) return;
-              sceneRef.current = createBatterScene(canvas, stage);
+              sceneRef.current = create(canvas, stage);
               setMode("live");
               sync();
             })
@@ -82,6 +108,7 @@ export function CricketScene3D() {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- cfg is fixed per kind
   }, [wantsPlay]);
 
   useEffect(() => {
@@ -92,14 +119,14 @@ export function CricketScene3D() {
   const live = mode === "live";
 
   return (
-    <figure className="stage3d" aria-labelledby="stage3d-caption">
+    <figure className={`stage3d${compact ? " stage3d-compact" : ""}`} aria-labelledby={captionId}>
       <div ref={stageRef} className={`stage3d-view${live ? " is-live" : ""}`} data-mode={mode}>
-        <BatterIllustration className="stage3d-fallback" />
+        <cfg.Fallback className="stage3d-fallback" />
         <canvas ref={canvasRef} className="stage3d-canvas" aria-hidden="true" />
       </div>
       <figcaption className="stage3d-bar">
-        <span id="stage3d-caption" className="stage3d-cap">
-          {live ? "Real-time 3D: the ball drops in and is driven down the ground." : "The drive: the batter meets the ball with a full swing."}
+        <span id={captionId} className="stage3d-cap">
+          {live ? cfg.live : cfg.still}
         </span>
         {canAnimate && !wantsPlay && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setWantsPlay(true)}>

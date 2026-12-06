@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CricketScene3D } from "@/components/three/CricketScene3D";
 import { content } from "@/content";
 import { club } from "@/content/club";
 
@@ -14,12 +15,12 @@ export function HomeAbout({ upcoming, results }: { upcoming: number; results: nu
   return (
     <section className="sec home-about" aria-labelledby="about-heading">
       <div className="wrap home-about-grid">
-        <div className="home-about-head">
-          <span className="eyebrow eyebrow-red">About the club</span>
-          <h2 id="about-heading">This is {club.shortName}</h2>
-          <Link href="/about" className="link">Read the club story</Link>
+        <div className="home-about-stage">
+          <CricketScene3D kind="batter" compact />
         </div>
         <div>
+          <span className="eyebrow eyebrow-red">About the club</span>
+          <h2 id="about-heading">This is {club.shortName}</h2>
           <p className="home-about-lead">{club.description}</p>
           {story && <p className="muted home-about-story">{story}</p>}
           {facts.length > 0 && (
@@ -32,6 +33,7 @@ export function HomeAbout({ upcoming, results }: { upcoming: number; results: nu
               ))}
             </dl>
           )}
+          <p className="home-about-more"><Link href="/about" className="link">Read the club story</Link></p>
         </div>
       </div>
     </section>

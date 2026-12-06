@@ -325,9 +325,9 @@ button.tab { background: none; border-top: 0; border-left: 0; border-right: 0; c
 /* ---------- home: about ---------- */
 .eyebrow-red { color: var(--red-deep); display: block; margin-bottom: 8px; }
 .home-about { background: var(--paper); }
-.home-about-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 64px; align-items: start; }
-.home-about-head { border-left: 4px solid var(--gold); padding-left: 24px; }
-.home-about-head h2 { margin-bottom: 18px; }
+.home-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.home-about-stage .stage3d-cap { color: var(--muted); }
+.home-about-more { margin-top: 22px; }
 .home-about h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px; }
 .home-about-lead { font-size: 21px; line-height: 1.55; max-width: 52ch; margin-bottom: 14px; }
 .home-about-story { max-width: 60ch; margin-bottom: 22px; }
@@ -337,7 +337,6 @@ button.tab { background: none; border-top: 0; border-left: 0; border-right: 0; c
 .facts dd { margin: 0; font-size: 44px; line-height: 1; color: var(--navy); }
 @media (max-width: 899px) {
   .home-about-grid { grid-template-columns: 1fr; gap: 20px; }
-  .home-about-head { padding-left: 16px; }
 }
 
 /* ---------- home: 3D stage ---------- */
