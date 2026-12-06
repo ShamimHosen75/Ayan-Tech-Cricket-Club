@@ -70,7 +70,7 @@ export default async function HomePage() {
           <div>
             <div className="home-hero-id">
               <h1>
-                Ayan Tech<br />Cricket Club
+                Ayan Tech<br /><span className="hero-accent">Cricket Club</span>
               </h1>
             </div>
             <p className="home-hero-copy">{club.tagline}</p>
