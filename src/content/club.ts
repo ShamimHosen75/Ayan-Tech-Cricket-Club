@@ -9,6 +9,11 @@ export const club = {
   tagline: "Fixtures, results, squad and club news in one place.",
   description:
     "The official website of Ayan Tech Cricket Club: next fixture, latest result, squad, club news and how to join.",
+  /**
+   * Public address of the site, used for canonical URLs, the sitemap and
+   * social previews. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a custom domain).
+   */
+  siteUrl: "https://ayantech-cricket.vercel.app",
   /** IANA time zone used for every match date and time. Confirm before launch. */
   timeZone: "Asia/Dhaka",
   /** Shown next to match times. */

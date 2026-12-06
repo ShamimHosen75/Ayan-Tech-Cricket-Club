@@ -212,6 +212,12 @@ test.describe("empty content", () => {
 });
 
 test.describe("brand assets", () => {
+  test("sitemap uses the live address", async ({ request }) => {
+    const xml = await (await request.get(`${SAMPLE}/sitemap.xml`)).text();
+    expect(xml).toContain("<loc>https://ayantech-cricket.vercel.app/matches</loc>");
+    expect(xml).not.toContain("localhost");
+  });
+
   test("icons and sharing image are served", async ({ request }) => {
     for (const path of ["/favicon.ico", "/icon.svg", "/apple-icon.png", "/opengraph-image.png", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest"]) {
       const res = await request.get(`${SAMPLE}${path}`);
@@ -227,7 +233,8 @@ test.describe("brand assets", () => {
       if (box && box.width > 0) expect(Math.abs(box.width / box.height - 1)).toBeLessThan(0.02);
     }
     await expect(page).toHaveTitle("Ayan Tech Cricket Club");
-    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/ayantech-cricket\.vercel\.app\/opengraph-image\.png/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ayantech-cricket.vercel.app");
     await page.goto(`${SAMPLE}/squad`);
     await expect(page).toHaveTitle("Squad · Ayan Tech Cricket Club");
   });
