@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { CricketScene3D } from "@/components/three/CricketScene3D";
+import type { ReactNode } from "react";
 import { content } from "@/content";
 import { club } from "@/content/club";
 
-/** About strip directly below the hero. Figures are counted from published content, never typed in. */
-export function HomeAbout({ upcoming, results }: { upcoming: number; results: number }) {
+/** About strip directly below the hero, with the next fixture (or latest result) on the left. Figures are counted from published content, never typed in. */
+export function HomeAbout({ upcoming, results, side }: { upcoming: number; results: number; side: ReactNode }) {
   const story = content.about.story?.[0];
   const facts = [
     { value: content.players.length, label: content.players.length === 1 ? "Player in the squad" : "Players in the squad" },
@@ -15,9 +15,7 @@ export function HomeAbout({ upcoming, results }: { upcoming: number; results: nu
   return (
     <section className="sec home-about" aria-labelledby="about-heading">
       <div className="wrap home-about-grid">
-        <div className="home-about-stage">
-          <CricketScene3D kind="batter" compact />
-        </div>
+        <div className="home-about-side">{side}</div>
         <div>
           <span className="eyebrow eyebrow-red">About the club</span>
           <h2 id="about-heading">This is {club.shortName}</h2>

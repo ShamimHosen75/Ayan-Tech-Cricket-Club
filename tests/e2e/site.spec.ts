@@ -12,6 +12,7 @@ test.describe("home page (sample content, 6 Dec 2026)", () => {
     await expect(fx).toContainText("Sun 13 Dec 2026");
     await expect(fx).toContainText("2:30 PM");
     await expect(fx).toContainText("Dhaka time (UTC+6)");
+    await expect(page.locator(".home-about").getByRole("region", { name: "Next fixture" })).toBeVisible();
     await expect(page.getByText("Ayan Tech won by 6 runs").first()).toBeVisible();
     await expect(page.getByText("164/7").first()).toBeVisible();
   });
@@ -75,7 +76,7 @@ test.describe("home sections", () => {
     await page.goto(SAMPLE);
     const view = page.locator(".stage-sec .stage3d-view");
     await expect(view.getByRole("img", { name: /cricket ball hits the stumps/ })).toBeAttached();
-    await expect(page.locator(".home-about .stage3d-view").getByRole("img", { name: /batter in navy and gold kit drives the ball/ })).toBeAttached();
+    await expect(page.locator(".home-hero .stage3d-view").getByRole("img", { name: /batter in navy and gold kit drives the ball/ })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Hit the stumps" })).toBeVisible();
     await view.scrollIntoViewIfNeeded();
     // WebGL may be unavailable in CI; either way the stage must settle on a mode.
@@ -164,7 +165,7 @@ test.describe("mobile", () => {
   test("next fixture opponent and date are visible without scrolling", async ({ page }) => {
     await page.goto(SAMPLE);
     for (const text of ["Northfield CC", "Sun 13 Dec 2026"]) {
-      const box = await page.getByRole("region", { name: "Next fixture" }).getByText(text).boundingBox();
+      const box = await page.locator(".home-hero-next").getByText(text).boundingBox();
       expect(box).not.toBeNull();
       expect(box!.y + box!.height).toBeLessThan(844);
     }

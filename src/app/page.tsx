@@ -11,10 +11,12 @@ import { HomeGallery } from "@/components/home/HomeGallery";
 import { HomeHistory } from "@/components/home/HomeHistory";
 import { HomeStage } from "@/components/home/HomeStage";
 import { HomeTeam } from "@/components/home/HomeTeam";
+import { CricketScene3D } from "@/components/three/CricketScene3D";
 import { content, getArticlesNewestFirst } from "@/content";
 import { club } from "@/content/club";
 import { getNow } from "@/lib/clock";
 import { getLatestResult, getNextFixture, getPast, getUpcoming } from "@/lib/matches";
+import { formatMatchDate, formatMatchTime } from "@/lib/time";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -76,12 +78,25 @@ export default async function HomePage() {
               <Link href="/matches" className="btn btn-ghost">All matches</Link>
               <Link href="/join" className="btn btn-gold">Join the Club</Link>
             </div>
+            {next && (
+              <p className="home-hero-next">
+                <span className="eyebrow">Next fixture</span>
+                <Link href={`/matches/${next.slug}`}>
+                  {club.shortName} vs {next.opponent.name}
+                </Link>
+                <time dateTime={next.startsAt} className="num">
+                  {formatMatchDate(next.startsAt)} · {formatMatchTime(next.startsAt)}
+                </time>
+              </p>
+            )}
           </div>
-          {feature}
+          <div className="home-hero-stage">
+            <CricketScene3D kind="batter" compact />
+          </div>
         </div>
       </section>
 
-      <HomeAbout upcoming={upcomingCount} results={resultCount} />
+      <HomeAbout upcoming={upcomingCount} results={resultCount} side={feature} />
 
       <HomeStage />
 
