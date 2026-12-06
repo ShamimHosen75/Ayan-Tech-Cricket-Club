@@ -46,6 +46,52 @@ test.describe("home page (sample content, 6 Dec 2026)", () => {
   });
 });
 
+test.describe("home sections", () => {
+  test("about, 3D stage, team, gallery and history appear in order", async ({ page }) => {
+    await page.goto(SAMPLE);
+    const ids = ["about-heading", "stage-heading", "squad-heading", "gallery-heading", "history-heading", "news-heading"];
+    const tops: number[] = [];
+    for (const id of ids) {
+      const el = page.locator(`#${id}`);
+      await expect(el).toBeVisible();
+      tops.push((await el.boundingBox())!.y);
+    }
+    expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+    await expect(page.getByRole("heading", { name: "Team management" })).toBeVisible();
+    await expect(page.locator(".history-sec").getByText("Sample", { exact: true })).toBeVisible();
+  });
+
+  test("See all squad opens the squad page", async ({ page }) => {
+    await page.goto(SAMPLE);
+    await expect(page.locator(".team-cards .player")).toHaveCount(15);
+    await page.locator(".role-counts").getByRole("link", { name: /Bowlers/ }).click();
+    await expect(page).toHaveURL(/role=bowlers/);
+    await page.goto(SAMPLE);
+    await page.getByRole("link", { name: /See all squad/ }).click();
+    await expect(page).toHaveURL(/\/squad$/);
+  });
+
+  test("3D stage keeps a static illustration until the scene loads", async ({ page }) => {
+    await page.goto(SAMPLE);
+    const view = page.locator(".stage3d-view");
+    await expect(view.getByRole("img", { name: /cricket ball hits the stumps/ })).toBeAttached();
+    await view.scrollIntoViewIfNeeded();
+    // WebGL may be unavailable in CI; either way the stage must settle on a mode.
+    await expect(view).toHaveAttribute("data-mode", /live|static/);
+  });
+
+  test("reduced motion waits for an explicit play", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto(SAMPLE);
+    const view = page.locator(".stage3d-view");
+    await view.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await expect(view).toHaveAttribute("data-mode", "static");
+    await ctx.close();
+  });
+});
+
 test("home with no fixture scheduled features the latest result", async ({ page }) => {
   await page.goto(LATER);
   await expect(page.getByRole("region", { name: "Next fixture" })).toHaveCount(0);
@@ -84,10 +130,10 @@ test.describe("matches", () => {
 test.describe("squad", () => {
   test("role filters are URL-backed", async ({ page }) => {
     await page.goto(`${SAMPLE}/squad`);
-    await expect(page.locator(".player")).toHaveCount(8);
+    await expect(page.locator(".player")).toHaveCount(18);
     await page.getByRole("link", { name: "Bowlers" }).click();
     await expect(page).toHaveURL(/role=bowlers/);
-    await expect(page.locator(".player")).toHaveCount(2);
+    await expect(page.locator(".player")).toHaveCount(6);
     await expect(page.getByRole("link", { name: "Bowlers" })).toHaveAttribute("aria-current", "true");
   });
 
@@ -208,10 +254,19 @@ test.describe("empty content", () => {
     await page.goto(`${EMPTY}/about`);
     await expect(page.getByRole("heading", { name: "Our story is coming soon" })).toBeVisible();
     await expect(page.getByText("Preview: sample data")).toHaveCount(0);
+    await page.goto(EMPTY);
+    for (const id of ["squad-heading", "gallery-heading", "history-heading"]) await expect(page.locator(`#${id}`)).toHaveCount(0);
+    await expect(page.locator("#stage-heading")).toBeVisible();
   });
 });
 
 test.describe("brand assets", () => {
+  test("sitemap uses the live address", async ({ request }) => {
+    const xml = await (await request.get(`${SAMPLE}/sitemap.xml`)).text();
+    expect(xml).toContain("<loc>https://ayantech-cricket.vercel.app/matches</loc>");
+    expect(xml).not.toContain("localhost");
+  });
+
   test("icons and sharing image are served", async ({ request }) => {
     for (const path of ["/favicon.ico", "/icon.svg", "/apple-icon.png", "/opengraph-image.png", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest"]) {
       const res = await request.get(`${SAMPLE}${path}`);
@@ -227,7 +282,8 @@ test.describe("brand assets", () => {
       if (box && box.width > 0) expect(Math.abs(box.width / box.height - 1)).toBeLessThan(0.02);
     }
     await expect(page).toHaveTitle("Ayan Tech Cricket Club");
-    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/ayantech-cricket\.vercel\.app\/opengraph-image\.png/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ayantech-cricket.vercel.app");
     await page.goto(`${SAMPLE}/squad`);
     await expect(page).toHaveTitle("Squad · Ayan Tech Cricket Club");
   });

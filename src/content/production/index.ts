@@ -11,4 +11,7 @@ export const productionContent: ClubContent = {
   players: [],
   articles: [],
   about: {},
+  gallery: [],
+  history: [],
+  tournaments: [],
 };

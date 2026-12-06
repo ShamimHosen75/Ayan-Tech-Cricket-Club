@@ -31,7 +31,7 @@ All content lives in `src/content/`, kept apart from the page code:
 | `src/content/sample/index.ts` | Clearly marked sample data, used only for previews |
 | `src/content/types.ts` | The content model, with comments on every field |
 
-The site uses sample data until you set `CONTENT_SOURCE=production`. While sample data is live, the footer shows "Preview: sample data" and `robots.txt` keeps search engines out.
+The site uses sample data until you set `CONTENT_SOURCE=production`. While sample data is live, the footer shows "Preview: sample data" and `robots.txt` keeps search engines out. Switching to `CONTENT_SOURCE=production` opens the site to search engines.
 
 The type checker (`npm run typecheck`) catches a missing or misspelt field before you publish.
 
@@ -73,7 +73,7 @@ Copy `.env.example` to `.env.local` for local work, or set these with your host.
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `CONTENT_SOURCE` | For launch | `production` serves real content. Anything else serves sample data. |
-| `NEXT_PUBLIC_SITE_URL` | For launch | The production URL, e.g. `https://www.example.com`. Enables canonical URLs, an absolute sitemap and indexing. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Overrides `club.siteUrl` (currently `https://ayantech-cricket.vercel.app`) for canonical URLs, the sitemap and social previews. Set it if you move to a custom domain. |
 | `INQUIRY_WEBHOOK_URL` | To receive form messages | The form POSTs JSON here (`name`, `method`, `contact`, `message`, `submissionId`, `submittedAt`). Without it the form stays in **preview mode**: it validates, but tells the visitor clearly that nothing was sent. |
 | `INQUIRY_WEBHOOK_SECRET` | Optional | Sent as `Authorization: Bearer …` to the webhook. |
 | `CLOCK_OVERRIDE` | Testing only | Pins "now" to an ISO date-time. Never set it in production. |
@@ -112,7 +112,7 @@ The browser tests use the preinstalled Playwright Chromium. Elsewhere, run `npx 
 Any Node.js host that runs `next start` works, including Vercel. On Vercel:
 
 1. Import the repository.
-2. Set `CONTENT_SOURCE=production`, `NEXT_PUBLIC_SITE_URL`, and (once agreed) `INQUIRY_WEBHOOK_URL`.
+2. Set `CONTENT_SOURCE=production` and (once agreed) `INQUIRY_WEBHOOK_URL`. Set `NEXT_PUBLIC_SITE_URL` only for a custom domain.
 3. Deploy.
 
 Pages are pre-rendered. Pages that depend on the current time (home, matches, match detail) refresh every minute.
@@ -124,7 +124,7 @@ Launch checklist:
 - [ ] Contact email, phone or WhatsApp, and social links in `src/content/club.ts`
 - [ ] Time zone confirmed
 - [ ] Form delivery destination (`INQUIRY_WEBHOOK_URL`)
-- [ ] Production domain (`NEXT_PUBLIC_SITE_URL`)
+- [x] Live at https://ayantech-cricket.vercel.app (set `NEXT_PUBLIC_SITE_URL` if a custom domain is added)
 - [ ] Favicon mark approved
 - [ ] Player and club photos (optional)
 

@@ -168,6 +168,16 @@ export const sampleContent: ClubContent = {
     { slug: "fahim-uddin", name: "Fahim Uddin", role: "Bowler", jerseyNumber: 33 },
     { slug: "tanvir-hasan", name: "Tanvir Hasan", role: "All-rounder", jerseyNumber: 9 },
     { slug: "zubair-alam", name: "Zubair Alam", role: "Batter", jerseyNumber: 45 },
+    { slug: "mahmud-hossain", name: "Mahmud Hossain", role: "Bowler", jerseyNumber: 14 },
+    { slug: "imran-chowdhury", name: "Imran Chowdhury", role: "Batter", jerseyNumber: 3 },
+    { slug: "sabbir-mia", name: "Sabbir Mia", role: "All-rounder", jerseyNumber: 27 },
+    { slug: "rakib-hasan", name: "Rakib Hasan", role: "Bowler", jerseyNumber: 19 },
+    { slug: "shakil-ahmed", name: "Shakil Ahmed", role: "Batter", jerseyNumber: 8 },
+    { slug: "jahid-islam", name: "Jahid Islam", role: "Wicketkeeper", jerseyNumber: 1 },
+    { slug: "nafis-karim", name: "Nafis Karim", role: "All-rounder", jerseyNumber: 23 },
+    { slug: "habib-rahman", name: "Habib Rahman", role: "Bowler", jerseyNumber: 66 },
+    { slug: "towhid-alam", name: "Towhid Alam", role: "Batter", jerseyNumber: 10 },
+    { slug: "rashed-khan", name: "Rashed Khan", role: "Bowler", jerseyNumber: 5 },
   ],
   articles: [
     {
@@ -200,5 +210,30 @@ export const sampleContent: ClubContent = {
     story: [
       "The club story goes here, in the club’s own words. This sample text is replaced once the club supplies it.",
     ],
+    leadership: [
+      { role: "Captain", name: "Rafi Ahmed" },
+      { role: "Vice-captain", name: "Tanvir Hasan" },
+      { role: "Head coach", name: "Coach name (sample)" },
+      { role: "Team manager", name: "Manager name (sample)" },
+    ],
+    owner: { name: "Owner name (sample)", title: "Team Owner & Manager" },
   },
+  gallery: [
+    { id: "riverside-win", title: "Six-run win over Riverside", caption: "Match report", date: "2026-11-29", articleSlug: "six-run-win-over-riverside" },
+    { id: "december-squad", title: "Squad named for December", caption: "Club news", date: "2026-12-01", articleSlug: "squad-named-for-december" },
+    { id: "friday-nets", title: "Friday net sessions", caption: "Training", date: "2026-11-25", articleSlug: "net-sessions-move-to-friday" },
+    { id: "matchday", title: "Matchday at the home ground", caption: "Photo placeholder" },
+    { id: "team-photo", title: "Team photo", caption: "Photo placeholder" },
+  ],
+  history: [
+    { year: "Year", title: "The club is founded", text: "Sample milestone. Replace with the club’s confirmed founding year and story." },
+    { year: "Year", title: "First league season", text: "Sample milestone. Replace with a verified moment from the club’s history." },
+    { year: "Year", title: "Home ground secured", text: "Sample milestone. Replace or remove." },
+    { year: "2026–27", title: "Current season", text: "Sample milestone. Replace with this season’s confirmed details." },
+  ],
+  tournaments: [
+    { season: "Season", tournament: "Tournament name", finish: "Finish", note: "Sample entry. Add only finishes the club has confirmed." },
+    { season: "Season", tournament: "Tournament name", finish: "Finish", note: "Sample entry." },
+    { season: "Season", tournament: "Tournament name", finish: "Finish", note: "Sample entry." },
+  ],
 };

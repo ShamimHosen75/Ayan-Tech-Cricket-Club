@@ -1,5 +1,7 @@
-/** Production URL, e.g. https://www.example.com. Set NEXT_PUBLIC_SITE_URL once the domain is known. */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
+import { club } from "@/content/club";
+
+/** Production URL: NEXT_PUBLIC_SITE_URL if set, otherwise club.siteUrl. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || club.siteUrl).replace(/\/$/, "");
 
 /** Canonical path metadata, only when the production domain is configured. */
 export function canonical(path: string) {
