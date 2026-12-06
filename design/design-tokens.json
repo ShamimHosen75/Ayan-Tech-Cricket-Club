@@ -1,0 +1,37 @@
+{
+  "$description": "Ayan Tech Cricket Club design tokens (Phase 1, awaiting approval). Colours sampled from the supplied crest PNG.",
+  "color": {
+    "navy":       { "$type": "color", "$value": "#021028", "$description": "Midnight navy. Sampled #010F28 (shield field). Header, footer, hero, dark panels" },
+    "navy-2":     { "$type": "color", "$value": "#0B1D38", "$description": "Raised navy panel (fixture card)" },
+    "navy-3":     { "$type": "color", "$value": "#16294A", "$description": "Navy hairlines and borders" },
+    "gold":       { "$type": "color", "$value": "#FCBC02", "$description": "Shield gold. Sampled #FCBC02. Primary buttons on navy, active nav, fixture edge, focus on navy" },
+    "red":        { "$type": "color", "$value": "#D1020F", "$description": "Cricket-ball red. Sampled #D1020F. Seam stitching, active tab, link underline. Never text on navy" },
+    "red-deep":   { "$type": "color", "$value": "#A60208", "$description": "Ball-shadow red. Sampled #A60208. Small red text on light: dates, roles, errors (7.5:1)" },
+    "willow":     { "$type": "color", "$value": "#FDD890", "$description": "Willow cream. Sampled #FDD890 (bat face). Secondary details on navy" },
+    "ivory":      { "$type": "color", "$value": "#FCF1DD", "$description": "Seam ivory. Sampled #FCF1DD (stumps). Text on dark" },
+    "paper":      { "$type": "color", "$value": "#FAF8F2", "$description": "Warm off-white reading surface" },
+    "ink":        { "$type": "color", "$value": "#101C2B", "$description": "Body text on light" },
+    "muted":      { "$type": "color", "$value": "#4A5568", "$description": "Secondary text on light (7.1:1)" },
+    "muted-dark": { "$type": "color", "$value": "#9AA6B8", "$description": "Secondary text on navy (7.7:1)" },
+    "line":       { "$type": "color", "$value": "#E4DFD2" },
+    "status": {
+      "scheduled": { "bg": { "$type": "color", "$value": "#E8EEF8" }, "fg": { "$type": "color", "$value": "#16294A" } },
+      "completed": { "bg": { "$type": "color", "$value": "#E3F1E7" }, "fg": { "$type": "color", "$value": "#1F6B3A" } },
+      "postponed": { "bg": { "$type": "color", "$value": "#FBF0D9" }, "fg": { "$type": "color", "$value": "#8A5A00" } },
+      "cancelled": { "bg": { "$type": "color", "$value": "#FBE5E6" }, "fg": { "$type": "color", "$value": "#A60208" } },
+      "abandoned": { "bg": { "$type": "color", "$value": "#ECEAE4" }, "fg": { "$type": "color", "$value": "#3D4552" } }
+    }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Barlow Condensed", "system-ui", "sans-serif"], "$description": "Headings, labels, score numerals (600/700, tabular lining figures)" },
+    "body":    { "$type": "fontFamily", "$value": ["Barlow", "system-ui", "sans-serif"], "$description": "Body copy 400/500/600" }
+  },
+  "size": {
+    "display-xl": { "$type": "dimension", "$value": "84px" }, "score-xl": { "$type": "dimension", "$value": "72px" },
+    "h1": { "$type": "dimension", "$value": "72px" }, "h2": { "$type": "dimension", "$value": "44px" }, "h3": { "$type": "dimension", "$value": "26px" },
+    "label": { "$type": "dimension", "$value": "15px" }, "body": { "$type": "dimension", "$value": "17px" }, "body-long": { "$type": "dimension", "$value": "19px" }
+  },
+  "radius": { "button": { "$type": "dimension", "$value": "6px" }, "card": { "$type": "dimension", "$value": "12px" }, "fixture": { "$type": "dimension", "$value": "14px" } },
+  "focus": { "width": { "$type": "dimension", "$value": "3px" }, "offset": { "$type": "dimension", "$value": "3px" }, "on-dark": { "$type": "color", "$value": "#FCBC02" }, "on-light": { "$type": "color", "$value": "#021028" } },
+  "motif": { "fixture-edge": "3px gold border + 6px navy gap + 1px navy-3 ring, echoing the shield edge", "hero-seam": "two dashed red (#D1020F, 55% opacity) curves around a navy-3 base line; optional 6s stitch animation, disabled under prefers-reduced-motion" }
+}

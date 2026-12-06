@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ayan Tech Cricket Club</title>
+  <!-- Simplified mark derived from the approved crest: navy shield, gold edge, red ball with ivory seam. -->
+  <path d="M32 2 L59 11 V30 C59 46 47 56 32 62 C17 56 5 46 5 30 V11 Z" fill="#010F28" stroke="#FCBC02" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="16" fill="#D1020F" stroke="#010F28" stroke-width="2"/>
+  <path d="M21 42 C 26.5 37.5, 34 30.5, 42 21" fill="none" stroke="#FCF1DD" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.6 2.6"/>
+</svg>

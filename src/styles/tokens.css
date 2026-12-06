@@ -1,0 +1,37 @@
+/* Design tokens, sampled from the approved crest. Keep in sync with design/design-tokens.json. */
+:root {
+  --navy: #021028;      /* Midnight navy (crest field #010F28) */
+  --navy-2: #0b1d38;    /* Raised navy panel */
+  --navy-3: #16294a;    /* Navy hairline */
+  --gold: #fcbc02;      /* Shield gold */
+  --red: #d1020f;       /* Cricket-ball red: graphics, underlines, active tab */
+  --red-deep: #a60208;  /* Ball-shadow red: small red text on light (7.5:1) */
+  --willow: #fdd890;    /* Willow cream */
+  --ivory: #fcf1dd;     /* Seam ivory: text on dark */
+  --paper: #faf8f2;     /* Warm off-white reading surface */
+  --ink: #101c2b;       /* Body text on light */
+  --muted: #4a5568;     /* Secondary text on light (7.1:1) */
+  --muted-dark: #9aa6b8;/* Secondary text on navy (7.7:1) */
+  --line: #e4dfd2;
+  --field-border: #737d8e;
+  --ok: #1f6b3a;
+  --warn: #8a5a00;
+
+  --display: var(--font-display), "Barlow Condensed", system-ui, sans-serif;
+  --body: var(--font-body), "Barlow", system-ui, sans-serif;
+
+  --radius-btn: 6px;
+  --radius-card: 12px;
+  --radius-fixture: 14px;
+  --wrap: 1240px;
+  --gutter: 40px;
+  --section: 72px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+    --section: 44px;
+  }
+}
