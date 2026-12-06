@@ -74,7 +74,7 @@ test.describe("home sections", () => {
   test("3D stage keeps a static illustration until the scene loads", async ({ page }) => {
     await page.goto(SAMPLE);
     const view = page.locator(".stage3d-view");
-    await expect(view.getByRole("img", { name: /cricket ball hits the stumps/ })).toBeAttached();
+    await expect(view.getByRole("img", { name: /batter in navy and gold kit drives the ball/ })).toBeAttached();
     await view.scrollIntoViewIfNeeded();
     // WebGL may be unavailable in CI; either way the stage must settle on a mode.
     await expect(view).toHaveAttribute("data-mode", /live|static/);

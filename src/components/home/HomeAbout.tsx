@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Crest } from "@/components/Crest";
 import { content } from "@/content";
 import { club } from "@/content/club";
 
@@ -15,12 +14,12 @@ export function HomeAbout({ upcoming, results }: { upcoming: number; results: nu
   return (
     <section className="sec home-about" aria-labelledby="about-heading">
       <div className="wrap home-about-grid">
-        <div className="home-about-crest tilt" aria-hidden="true">
-          <Crest size={260} decorative />
-        </div>
-        <div>
+        <div className="home-about-head">
           <span className="eyebrow eyebrow-red">About the club</span>
           <h2 id="about-heading">This is {club.shortName}</h2>
+          <Link href="/about" className="link">Read the club story</Link>
+        </div>
+        <div>
           <p className="home-about-lead">{club.description}</p>
           {story && <p className="muted home-about-story">{story}</p>}
           {facts.length > 0 && (
@@ -33,7 +32,6 @@ export function HomeAbout({ upcoming, results }: { upcoming: number; results: nu
               ))}
             </dl>
           )}
-          <Link href="/about" className="link">Read the club story</Link>
         </div>
       </div>
     </section>

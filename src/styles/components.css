@@ -325,20 +325,19 @@ button.tab { background: none; border-top: 0; border-left: 0; border-right: 0; c
 /* ---------- home: about ---------- */
 .eyebrow-red { color: var(--red-deep); display: block; margin-bottom: 8px; }
 .home-about { background: var(--paper); }
-.home-about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; }
+.home-about-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 64px; align-items: start; }
+.home-about-head { border-left: 4px solid var(--gold); padding-left: 24px; }
+.home-about-head h2 { margin-bottom: 18px; }
 .home-about h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px; }
 .home-about-lead { font-size: 21px; line-height: 1.55; max-width: 52ch; margin-bottom: 14px; }
 .home-about-story { max-width: 60ch; margin-bottom: 22px; }
-.home-about-crest { justify-self: center; padding: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, var(--navy-3), var(--navy) 70%); box-shadow: 0 0 0 10px rgba(252, 188, 2, 0.08), inset 0 0 0 3px var(--gold); }
-.home-about-crest img { display: block; width: min(260px, 52vw); height: auto; }
-.facts { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
 .facts div { flex: 1 1 140px; display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; }
 .facts dt { font: 600 13px/1.2 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; font-size: 44px; line-height: 1; color: var(--navy); }
 @media (max-width: 899px) {
-  .home-about-grid { grid-template-columns: 1fr; gap: 28px; }
-  .home-about-crest { padding: 22px; }
-  .home-about-crest img { width: 150px; }
+  .home-about-grid { grid-template-columns: 1fr; gap: 20px; }
+  .home-about-head { padding-left: 16px; }
 }
 
 /* ---------- home: 3D stage ---------- */
