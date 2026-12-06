@@ -79,16 +79,13 @@
 @keyframes stitch { to { stroke-dashoffset: -190; } }
 .home-hero { padding: 72px 0 84px; }
 .home-hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.08fr; gap: 72px; align-items: center; }
-.home-hero-crest { width: 220px; height: 220px; display: block; margin: 0 0 28px -8px; }
-.home-hero h1 { font-size: clamp(34px, 6vw, 84px); line-height: 0.92; margin-bottom: 18px; }
+.home-hero h1 { font-size: clamp(40px, 6.4vw, 92px); line-height: 0.92; margin-bottom: 20px; }
 .home-hero-copy { font-size: 21px; max-width: 34ch; opacity: 0.92; margin-bottom: 30px; }
 .home-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-seam { left: 40%; bottom: -330px; width: 1100px; height: 860px; }
 @media (max-width: 959px) {
   .home-hero { padding: 20px 0 28px; }
   .home-hero-grid { grid-template-columns: 1fr; gap: 20px; }
-  .home-hero-id { display: flex; gap: 14px; align-items: center; }
-  .home-hero-crest { width: 84px; height: 84px; margin: 0; flex: none; }
   .home-hero h1 { margin: 0; }
   .home-hero-copy, .home-hero-actions { display: none; }
   .hero-seam { left: auto; right: -260px; top: -40px; bottom: auto; width: 620px; height: 480px; }

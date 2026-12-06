@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
-import { Crest } from "@/components/Crest";
 import { EmptyState } from "@/components/EmptyState";
 import { FixtureSummary } from "@/components/FixtureSummary";
 import { ArrowIcon } from "@/components/Icons";
@@ -68,7 +67,6 @@ export default async function HomePage() {
         <div className="wrap home-hero-grid">
           <div>
             <div className="home-hero-id">
-              <Crest size={220} priority className="home-hero-crest" />
               <h1>
                 Ayan Tech<br />Cricket Club
               </h1>
