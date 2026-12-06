@@ -122,6 +122,14 @@ export type Article = {
 
 export type Leader = { role: string; name: string };
 
+/** The one person shown in the home page management card. */
+export type OwnerProfile = {
+  name: string;
+  /** Defaults to "Team Owner & Manager". */
+  title?: string;
+  photo?: Photo;
+};
+
 /** One tile in the home page gallery. Leave photo out to show a branded placeholder. */
 export type GalleryItem = {
   id: string;
@@ -159,8 +167,10 @@ export type ClubContent = {
   about: {
     story?: string[];
     ground?: { name: string; address?: string; mapUrl?: string; photo?: Photo };
-    /** Team management, e.g. captain, coach, team manager. Shown on the home page and About. */
+    /** Club officials, e.g. captain, coach. Shown on the About page. */
     leadership?: Leader[];
+    /** Team Owner & Manager, shown in the home page management card. */
+    owner?: OwnerProfile;
   };
   gallery?: GalleryItem[];
   history?: HistoryEntry[];

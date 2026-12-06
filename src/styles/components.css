@@ -380,6 +380,13 @@ button.tab { background: none; border-top: 0; border-left: 0; border-right: 0; c
 .mgmt dl div { padding-bottom: 12px; border-bottom: 1px solid var(--navy-3); }
 .mgmt dt { font: 600 12px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-dark); }
 .mgmt dd { margin: 6px 0 0; font: 700 22px/1.1 var(--display); text-transform: uppercase; }
+.team-grid.no-owner { grid-template-columns: 1fr; }
+.owner-card { text-align: center; padding: 24px 16px 22px; margin-bottom: 22px; background: var(--navy-2); border: 1px solid var(--navy-3); border-radius: 10px; }
+.owner-photo { position: relative; width: 120px; height: 120px; margin: 0 auto 16px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 35%, var(--navy-3), var(--navy) 75%); box-shadow: 0 0 0 3px var(--gold), 0 0 0 7px var(--navy-2), 0 0 0 8px var(--navy-3); display: grid; place-items: center; }
+.owner-photo img:not(.owner-crest) { width: 100%; height: 100%; object-fit: cover; }
+.owner-crest { width: 72px; height: auto; opacity: 0.7; }
+.owner-name { font: 700 26px/1.1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
+.owner-title { font: 600 13px/1.2 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0; }
 .role-counts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .role-counts a { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; min-height: 44px; border: 1px solid var(--navy-3); border-radius: 8px; color: var(--ivory); text-decoration: none; font: 600 14px/1.2 var(--display); letter-spacing: 0.08em; text-transform: uppercase; min-width: 0; }
 .role-counts a:hover { border-color: var(--gold); }

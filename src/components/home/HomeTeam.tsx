@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/Icons";
+import Image from "next/image";
+import { Crest } from "@/components/Crest";
 import { PlayerCard } from "@/components/PlayerCard";
 import { content, isSampleContent } from "@/content";
 import { ROLE_FILTERS } from "@/components/SquadGrid";
@@ -11,8 +13,8 @@ export const HOME_SQUAD_LIMIT = 15;
 /** Team management plus a squad preview, with a button to the full squad. */
 export function HomeTeam() {
   const players = content.players;
-  const leaders = content.about.leadership ?? [];
-  if (!players.length && !leaders.length) return null;
+  const owner = content.about.owner;
+  if (!players.length && !owner) return null;
   const counts = ROLE_FILTERS.filter((f) => f.role).map((f) => ({ ...f, n: players.filter((p) => p.role === f.role).length })).filter((f) => f.n > 0);
 
   return (
@@ -25,18 +27,21 @@ export function HomeTeam() {
           </div>
           {isSampleContent && <span className="sample-tag muted">Sample</span>}
         </div>
-        <div className="team-grid">
-          {leaders.length > 0 && (
+        <div className={`team-grid${owner ? "" : " no-owner"}`}>
+          {owner && (
             <aside className="mgmt on-dark" aria-labelledby="mgmt-heading">
               <h3 id="mgmt-heading">Team management</h3>
-              <dl>
-                {leaders.map((l) => (
-                  <div key={l.role}>
-                    <dt>{l.role}</dt>
-                    <dd>{l.name}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="owner-card">
+                <div className="owner-photo">
+                  {owner.photo ? (
+                    <Image src={owner.photo.src} alt={owner.photo.alt} width={owner.photo.width} height={owner.photo.height} sizes="120px" />
+                  ) : (
+                    <Crest size={72} decorative className="owner-crest" />
+                  )}
+                </div>
+                <p className="owner-name">{owner.name}</p>
+                <p className="owner-title">{owner.title ?? "Team Owner & Manager"}</p>
+              </div>
               {counts.length > 0 && (
                 <ul className="role-counts" aria-label="Squad by role">
                   {counts.map((c) => (

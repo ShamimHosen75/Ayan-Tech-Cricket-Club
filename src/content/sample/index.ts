@@ -216,6 +216,7 @@ export const sampleContent: ClubContent = {
       { role: "Head coach", name: "Coach name (sample)" },
       { role: "Team manager", name: "Manager name (sample)" },
     ],
+    owner: { name: "Owner name (sample)", title: "Team Owner & Manager" },
   },
   gallery: [
     { id: "riverside-win", title: "Six-run win over Riverside", caption: "Match report", date: "2026-11-29", articleSlug: "six-run-win-over-riverside" },
