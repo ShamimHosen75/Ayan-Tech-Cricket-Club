@@ -122,6 +122,36 @@ export type Article = {
 
 export type Leader = { role: string; name: string };
 
+/** One tile in the home page gallery. Leave photo out to show a branded placeholder. */
+export type GalleryItem = {
+  id: string;
+  title: string;
+  /** Short caption shown under the title. */
+  caption?: string;
+  /** "YYYY-MM-DD". */
+  date?: string;
+  photo?: Photo;
+  /** Slug of a news article. The tile becomes a story link when set. */
+  articleSlug?: string;
+};
+
+/** A dated moment in the club's history. Verified facts only. */
+export type HistoryEntry = {
+  /** e.g. "2019" or "2024–25". */
+  year: string;
+  title: string;
+  text?: string;
+};
+
+/** A tournament finish the club has confirmed. Never add unverified honours. */
+export type TournamentResult = {
+  season: string;
+  tournament: string;
+  /** Official finish, e.g. "Winners", "Runners-up", "Semi-finalists". */
+  finish: string;
+  note?: string;
+};
+
 export type ClubContent = {
   matches: Match[];
   players: Player[];
@@ -129,6 +159,10 @@ export type ClubContent = {
   about: {
     story?: string[];
     ground?: { name: string; address?: string; mapUrl?: string; photo?: Photo };
+    /** Team management, e.g. captain, coach, team manager. Shown on the home page and About. */
     leadership?: Leader[];
   };
+  gallery?: GalleryItem[];
+  history?: HistoryEntry[];
+  tournaments?: TournamentResult[];
 };

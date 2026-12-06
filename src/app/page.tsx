@@ -5,13 +5,17 @@ import { Crest } from "@/components/Crest";
 import { EmptyState } from "@/components/EmptyState";
 import { FixtureSummary } from "@/components/FixtureSummary";
 import { ArrowIcon } from "@/components/Icons";
-import { PlayerCard } from "@/components/PlayerCard";
 import { ResultSummary } from "@/components/ResultSummary";
 import { Seam } from "@/components/Seam";
+import { HomeAbout } from "@/components/home/HomeAbout";
+import { HomeGallery } from "@/components/home/HomeGallery";
+import { HomeHistory } from "@/components/home/HomeHistory";
+import { HomeStage } from "@/components/home/HomeStage";
+import { HomeTeam } from "@/components/home/HomeTeam";
 import { content, getArticlesNewestFirst } from "@/content";
 import { club } from "@/content/club";
 import { getNow } from "@/lib/clock";
-import { getLatestResult, getNextFixture } from "@/lib/matches";
+import { getLatestResult, getNextFixture, getPast, getUpcoming } from "@/lib/matches";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -27,7 +31,9 @@ export default async function HomePage() {
   const now = await getNow();
   const next = getNextFixture(content.matches, now);
   const latest = getLatestResult(content.matches, now);
-  const players = content.players.slice(0, 4);
+  const players = content.players;
+  const upcomingCount = getUpcoming(content.matches, now).filter((m) => m.status === "scheduled").length;
+  const resultCount = getPast(content.matches, now).filter((m) => m.status === "completed").length;
   const articles = getArticlesNewestFirst().slice(0, 3);
 
   let feature;
@@ -77,6 +83,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <HomeAbout upcoming={upcomingCount} results={resultCount} />
+
+      <HomeStage />
+
       {next && latest && (
         <section className="sec" aria-labelledby="result-heading" style={{ paddingBottom: 0 }}>
           <div className="wrap split">
@@ -90,22 +100,14 @@ export default async function HomePage() {
         </section>
       )}
 
-      {players.length > 0 && (
-        <section className="sec" aria-labelledby="squad-heading">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="squad-heading">The squad</h2>
-              <Link href="/squad" className="link">Full squad</Link>
-            </div>
-            <div className="grid grid-4">
-              {players.map((p) => <PlayerCard key={p.slug} player={p} />)}
-            </div>
-          </div>
-        </section>
-      )}
+      <HomeTeam />
+
+      <HomeGallery />
+
+      <HomeHistory />
 
       {articles.length > 0 && (
-        <section className={`sec${players.length ? " sec-tight-top" : ""}`} aria-labelledby="news-heading">
+        <section className="sec" aria-labelledby="news-heading">
           <div className="wrap">
             <div className="sec-head">
               <h2 id="news-heading">Club news</h2>
