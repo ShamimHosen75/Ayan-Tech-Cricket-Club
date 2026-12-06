@@ -3,7 +3,7 @@ import { ArrowIcon } from "@/components/Icons";
 import Image from "next/image";
 import { Crest } from "@/components/Crest";
 import { PlayerCard } from "@/components/PlayerCard";
-import { content, isSampleContent } from "@/content";
+import { getContent, isSampleContent } from "@/content";
 import { ROLE_FILTERS } from "@/components/SquadGrid";
 
 
@@ -11,7 +11,8 @@ import { ROLE_FILTERS } from "@/components/SquadGrid";
 export const HOME_SQUAD_LIMIT = 15;
 
 /** Team management plus a squad preview, with a button to the full squad. */
-export function HomeTeam() {
+export async function HomeTeam() {
+  const content = await getContent();
   const players = content.players;
   const owner = content.about.owner;
   if (!players.length && !owner) return null;

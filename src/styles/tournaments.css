@@ -1,0 +1,8 @@
+/* Home page tournament updates (managed from the admin dashboard). */
+.tour-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.tour-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: var(--radius-card); padding: 24px; display: grid; gap: 8px; align-content: start; }
+.tour-card h3 { font-size: 28px; line-height: 1.05; margin: 0; }
+.tour-status { justify-self: start; font: 700 13px/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--ivory); color: var(--navy); }
+.tour-ongoing { background: var(--red-deep); color: #fff; }
+.tour-meta { color: var(--muted); font-size: 15px; margin: 0; }
+.tour-text { margin: 0; }

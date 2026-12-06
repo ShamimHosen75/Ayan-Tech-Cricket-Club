@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { content } from "@/content";
+import { getContent } from "@/content";
 import { siteUrl } from "@/lib/site";
 
 const base = siteUrl || "http://localhost:3000";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const content = await getContent();
   const pages = ["", "/matches", "/matches/results", "/squad", "/news", "/about", "/join"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}` })),

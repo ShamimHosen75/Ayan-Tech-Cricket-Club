@@ -3,16 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackIcon } from "@/components/Icons";
-import { content, getArticle } from "@/content";
+import { getArticle, getContent } from "@/content";
 import { canonical, staticSlugs } from "@/lib/site";
 import { formatArticleDate } from "@/lib/time";
 
-export function generateStaticParams() {
-  return staticSlugs(content.articles);
+export async function generateStaticParams() {
+  return staticSlugs((await getContent()).articles);
 }
 
 export async function generateMetadata({ params }: PageProps<"/news/[slug]">): Promise<Metadata> {
-  const a = getArticle((await params).slug);
+  const a = await getArticle((await params).slug);
   if (!a) return {};
   return {
     title: a.title,
@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
 }
 
 export default async function ArticlePage({ params }: PageProps<"/news/[slug]">) {
-  const article = getArticle((await params).slug);
+  const article = await getArticle((await params).slug);
   if (!article) notFound();
-  const match = content.matches.find((m) => m.reportSlug === article.slug);
+  const match = (await getContent()).matches.find((m) => m.reportSlug === article.slug);
   return (
     <article>
       <header className="wrap-narrow" style={{ paddingTop: 56, paddingBottom: 32 }}>

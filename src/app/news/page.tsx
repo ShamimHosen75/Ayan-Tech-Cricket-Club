@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   ...canonical("/news"),
 };
 
-export default function NewsPage() {
-  const [lead, ...rest] = getArticlesNewestFirst();
+export default async function NewsPage() {
+  const [lead, ...rest] = await getArticlesNewestFirst();
   return (
     <>
       <PageHero eyebrow="Club news" title="News" />

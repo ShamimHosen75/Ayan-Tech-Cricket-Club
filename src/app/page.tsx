@@ -11,8 +11,9 @@ import { HomeGallery } from "@/components/home/HomeGallery";
 import { HomeHistory } from "@/components/home/HomeHistory";
 import { HomeStage } from "@/components/home/HomeStage";
 import { HomeTeam } from "@/components/home/HomeTeam";
+import { HomeTournaments } from "@/components/home/HomeTournaments";
 import { CricketScene3D } from "@/components/three/CricketScene3D";
-import { content, getArticlesNewestFirst } from "@/content";
+import { getArticlesNewestFirst, getContent } from "@/content";
 import { club } from "@/content/club";
 import { getNow } from "@/lib/clock";
 import { getLatestResult, getNextFixture, getPast, getUpcoming } from "@/lib/matches";
@@ -29,13 +30,13 @@ export const metadata: Metadata = {
 const ANIMATE_SEAM = false;
 
 export default async function HomePage() {
-  const now = await getNow();
+  const [now, content] = await Promise.all([getNow(), getContent()]);
   const next = getNextFixture(content.matches, now);
   const latest = getLatestResult(content.matches, now);
   const players = content.players;
   const upcomingCount = getUpcoming(content.matches, now).filter((m) => m.status === "scheduled").length;
   const resultCount = getPast(content.matches, now).filter((m) => m.status === "completed").length;
-  const articles = getArticlesNewestFirst().slice(0, 3);
+  const articles = (await getArticlesNewestFirst()).slice(0, 3);
 
   let feature;
   if (next) {
@@ -116,6 +117,8 @@ export default async function HomePage() {
       <HomeTeam />
 
       <HomeGallery />
+
+      <HomeTournaments />
 
       <HomeHistory />
 

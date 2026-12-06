@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { content } from "@/content";
+import { getContent } from "@/content";
 import { club } from "@/content/club";
 
 /** About strip directly below the hero, with the next fixture (or latest result) on the left. Figures are counted from published content, never typed in. */
-export function HomeAbout({ upcoming, results, side }: { upcoming: number; results: number; side: ReactNode }) {
+export async function HomeAbout({ upcoming, results, side }: { upcoming: number; results: number; side: ReactNode }) {
+  const content = await getContent();
   const story = content.about.story?.[0];
   const facts = [
     { value: content.players.length, label: content.players.length === 1 ? "Player in the squad" : "Players in the squad" },

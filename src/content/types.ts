@@ -141,6 +141,8 @@ export type GalleryItem = {
   photo?: Photo;
   /** Slug of a news article. The tile becomes a story link when set. */
   articleSlug?: string;
+  /** "match" for match-day photos, "story" for club story photos. */
+  kind?: "match" | "story";
 };
 
 /** A dated moment in the club's history. Verified facts only. */
@@ -160,6 +162,22 @@ export type TournamentResult = {
   note?: string;
 };
 
+export type TournamentStatus = "upcoming" | "ongoing" | "completed";
+
+/** An upcoming or running tournament, managed from the admin dashboard. */
+export type TournamentUpdate = {
+  id: string;
+  name: string;
+  season?: string;
+  status: TournamentStatus;
+  /** "YYYY-MM-DD". */
+  startsOn?: string;
+  endsOn?: string;
+  venue?: string;
+  /** Latest update text, one paragraph per entry. */
+  details?: string[];
+};
+
 export type ClubContent = {
   matches: Match[];
   players: Player[];
@@ -175,4 +193,6 @@ export type ClubContent = {
   gallery?: GalleryItem[];
   history?: HistoryEntry[];
   tournaments?: TournamentResult[];
+  /** Upcoming and ongoing tournaments with their latest news. */
+  tournamentUpdates?: TournamentUpdate[];
 };

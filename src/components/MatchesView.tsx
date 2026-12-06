@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { content } from "@/content";
+import { getContent } from "@/content";
 import { club } from "@/content/club";
 import { getNow } from "@/lib/clock";
 import { getPast, getUpcoming, isAwaitingResult } from "@/lib/matches";
@@ -9,7 +9,7 @@ import { PageHero } from "./PageHero";
 
 /** Upcoming and Results share one page layout; each view has its own shareable URL. */
 export async function MatchesView({ view }: { view: "upcoming" | "results" }) {
-  const now = await getNow();
+  const [now, content] = await Promise.all([getNow(), getContent()]);
   const list = view === "upcoming" ? getUpcoming(content.matches, now) : getPast(content.matches, now);
   return (
     <>

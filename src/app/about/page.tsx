@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Crest } from "@/components/Crest";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHero } from "@/components/PageHero";
-import { content } from "@/content";
+import { getContent } from "@/content";
 import { club } from "@/content/club";
 import { canonical } from "@/lib/site";
 
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   ...canonical("/about"),
 };
 
-export default function AboutPage() {
-  const { story, ground, leadership } = content.about;
+export default async function AboutPage() {
+  const { story, ground, leadership } = (await getContent()).about;
   const nothing = !story?.length && !ground && !leadership?.length;
   return (
     <>
