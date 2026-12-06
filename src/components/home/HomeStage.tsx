@@ -6,8 +6,8 @@ export function HomeStage() {
       <div className="wrap stage-grid">
         <div className="stage-copy">
           <span className="eyebrow">Matchday in 3D</span>
-          <h2 id="stage-heading">Hit the stumps</h2>
-          <p>Line, length and a little movement off the seam. Watch the delivery pitch and take out middle stump, built in real-time 3D at true wicket scale.</p>
+          <h2 id="stage-heading">Down the ground</h2>
+          <p>The ball drops in, the front foot goes down the pitch and the bat comes through in one clean arc. Our batter, in club navy and gold, built in real-time 3D.</p>
         </div>
         <CricketScene3D />
       </div>

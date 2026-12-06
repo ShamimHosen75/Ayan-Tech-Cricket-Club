@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { BowledScene } from "./bowledScene";
-import { WicketIllustration } from "./WicketIllustration";
+import type { SceneHandle } from "./batterScene";
+import { BatterIllustration } from "./BatterIllustration";
 
 type Mode = "static" | "loading" | "live";
 
@@ -24,7 +24,7 @@ function supportsWebGL() {
 export function CricketScene3D() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneRef = useRef<BowledScene | null>(null);
+  const sceneRef = useRef<SceneHandle | null>(null);
   const visibleRef = useRef(false);
   const [mode, setMode] = useState<Mode>("static");
   const [paused, setPaused] = useState(false);
@@ -59,10 +59,10 @@ export function CricketScene3D() {
         if (entry.isIntersecting && !started) {
           started = true;
           setMode("loading");
-          import("./bowledScene")
-            .then(({ createBowledScene }) => {
+          import("./batterScene")
+            .then(({ createBatterScene }) => {
               if (disposed) return;
-              sceneRef.current = createBowledScene(canvas, stage);
+              sceneRef.current = createBatterScene(canvas, stage);
               setMode("live");
               sync();
             })
@@ -94,12 +94,12 @@ export function CricketScene3D() {
   return (
     <figure className="stage3d" aria-labelledby="stage3d-caption">
       <div ref={stageRef} className={`stage3d-view${live ? " is-live" : ""}`} data-mode={mode}>
-        <WicketIllustration className="stage3d-fallback" />
+        <BatterIllustration className="stage3d-fallback" />
         <canvas ref={canvasRef} className="stage3d-canvas" aria-hidden="true" />
       </div>
       <figcaption className="stage3d-bar">
         <span id="stage3d-caption" className="stage3d-cap">
-          {live ? "Real-time 3D: the ball pitches and takes middle stump." : "Bowled: the ball takes middle stump and the bails fly."}
+          {live ? "Real-time 3D: the ball drops in and is driven down the ground." : "The drive: the batter meets the ball with a full swing."}
         </span>
         {canAnimate && !wantsPlay && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setWantsPlay(true)}>
