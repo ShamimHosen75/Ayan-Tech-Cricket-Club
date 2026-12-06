@@ -80,6 +80,7 @@
 .home-hero { padding: 72px 0 84px; }
 .home-hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.08fr; gap: 72px; align-items: center; }
 .home-hero h1 { font-size: clamp(40px, 6.4vw, 92px); line-height: 0.92; margin-bottom: 20px; }
+.home-hero h1 .hero-accent { color: var(--gold); }
 .home-hero-copy { font-size: 21px; max-width: 34ch; opacity: 0.92; margin-bottom: 30px; }
 .home-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-seam { left: 40%; bottom: -330px; width: 1100px; height: 860px; }
