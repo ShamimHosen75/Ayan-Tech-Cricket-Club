@@ -63,7 +63,11 @@ test.describe("home sections", () => {
 
   test("See all squad opens the squad page", async ({ page }) => {
     await page.goto(SAMPLE);
-    await page.getByRole("link", { name: "See all squad" }).click();
+    await expect(page.locator(".team-cards .player")).toHaveCount(15);
+    await page.locator(".role-counts").getByRole("link", { name: /Bowlers/ }).click();
+    await expect(page).toHaveURL(/role=bowlers/);
+    await page.goto(SAMPLE);
+    await page.getByRole("link", { name: /See all squad/ }).click();
     await expect(page).toHaveURL(/\/squad$/);
   });
 
@@ -126,10 +130,10 @@ test.describe("matches", () => {
 test.describe("squad", () => {
   test("role filters are URL-backed", async ({ page }) => {
     await page.goto(`${SAMPLE}/squad`);
-    await expect(page.locator(".player")).toHaveCount(8);
+    await expect(page.locator(".player")).toHaveCount(18);
     await page.getByRole("link", { name: "Bowlers" }).click();
     await expect(page).toHaveURL(/role=bowlers/);
-    await expect(page.locator(".player")).toHaveCount(2);
+    await expect(page.locator(".player")).toHaveCount(6);
     await expect(page.getByRole("link", { name: "Bowlers" })).toHaveAttribute("aria-current", "true");
   });
 

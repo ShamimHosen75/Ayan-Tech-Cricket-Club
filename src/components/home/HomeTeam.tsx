@@ -2,21 +2,18 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/Icons";
 import { PlayerCard } from "@/components/PlayerCard";
 import { content, isSampleContent } from "@/content";
-import type { PlayerRole } from "@/content/types";
+import { ROLE_FILTERS } from "@/components/SquadGrid";
 
-const ROLES: { role: PlayerRole; label: string }[] = [
-  { role: "Batter", label: "Batters" },
-  { role: "Bowler", label: "Bowlers" },
-  { role: "All-rounder", label: "All-rounders" },
-  { role: "Wicketkeeper", label: "Wicketkeepers" },
-];
+
+/** How many players the home page previews. The full list lives on /squad. */
+export const HOME_SQUAD_LIMIT = 15;
 
 /** Team management plus a squad preview, with a button to the full squad. */
 export function HomeTeam() {
   const players = content.players;
   const leaders = content.about.leadership ?? [];
   if (!players.length && !leaders.length) return null;
-  const counts = ROLES.map((r) => ({ ...r, n: players.filter((p) => p.role === r.role).length })).filter((r) => r.n > 0);
+  const counts = ROLE_FILTERS.filter((f) => f.role).map((f) => ({ ...f, n: players.filter((p) => p.role === f.role).length })).filter((f) => f.n > 0);
 
   return (
     <section className="sec team-sec" aria-labelledby="squad-heading">
@@ -43,8 +40,8 @@ export function HomeTeam() {
               {counts.length > 0 && (
                 <ul className="role-counts" aria-label="Squad by role">
                   {counts.map((c) => (
-                    <li key={c.role}>
-                      <Link href={`/squad?role=${encodeURIComponent(c.role)}`}>
+                    <li key={c.slug}>
+                      <Link href={`/squad?role=${c.slug}`}>
                         <span className="num">{c.n}</span> {c.label}
                       </Link>
                     </li>
@@ -55,11 +52,12 @@ export function HomeTeam() {
           )}
           {players.length > 0 && (
             <div className="team-players">
-              <div className="grid grid-4 team-cards">
-                {players.slice(0, 4).map((p) => <PlayerCard key={p.slug} player={p} />)}
+              <p className="team-swipe muted" aria-hidden="true">Swipe to see {Math.min(players.length, HOME_SQUAD_LIMIT)} players</p>
+              <div className="team-cards">
+                {players.slice(0, HOME_SQUAD_LIMIT).map((p) => <PlayerCard key={p.slug} player={p} />)}
               </div>
               <Link href="/squad" className="btn btn-navy team-all">
-                See all squad <ArrowIcon />
+                See all squad{players.length > HOME_SQUAD_LIMIT ? ` (${players.length})` : ""} <ArrowIcon />
               </Link>
             </div>
           )}

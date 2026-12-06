@@ -168,6 +168,16 @@ export const sampleContent: ClubContent = {
     { slug: "fahim-uddin", name: "Fahim Uddin", role: "Bowler", jerseyNumber: 33 },
     { slug: "tanvir-hasan", name: "Tanvir Hasan", role: "All-rounder", jerseyNumber: 9 },
     { slug: "zubair-alam", name: "Zubair Alam", role: "Batter", jerseyNumber: 45 },
+    { slug: "mahmud-hossain", name: "Mahmud Hossain", role: "Bowler", jerseyNumber: 14 },
+    { slug: "imran-chowdhury", name: "Imran Chowdhury", role: "Batter", jerseyNumber: 3 },
+    { slug: "sabbir-mia", name: "Sabbir Mia", role: "All-rounder", jerseyNumber: 27 },
+    { slug: "rakib-hasan", name: "Rakib Hasan", role: "Bowler", jerseyNumber: 19 },
+    { slug: "shakil-ahmed", name: "Shakil Ahmed", role: "Batter", jerseyNumber: 8 },
+    { slug: "jahid-islam", name: "Jahid Islam", role: "Wicketkeeper", jerseyNumber: 1 },
+    { slug: "nafis-karim", name: "Nafis Karim", role: "All-rounder", jerseyNumber: 23 },
+    { slug: "habib-rahman", name: "Habib Rahman", role: "Bowler", jerseyNumber: 66 },
+    { slug: "towhid-alam", name: "Towhid Alam", role: "Batter", jerseyNumber: 10 },
+    { slug: "rashed-khan", name: "Rashed Khan", role: "Bowler", jerseyNumber: 5 },
   ],
   articles: [
     {

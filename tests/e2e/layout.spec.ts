@@ -28,7 +28,7 @@ for (const width of WIDTHS) {
         const wide = [...document.querySelectorAll("body *")]
           .filter((el) => {
             const r = el.getBoundingClientRect();
-            return r.right > doc.clientWidth + 1 && getComputedStyle(el).position !== "fixed" && !el.closest(".seam, .table-wrap, .hp, .gallery");
+            return r.right > doc.clientWidth + 1 && getComputedStyle(el).position !== "fixed" && !el.closest(".seam, .table-wrap, .hp, .gallery, .team-cards");
           })
           .slice(0, 3)
           .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
